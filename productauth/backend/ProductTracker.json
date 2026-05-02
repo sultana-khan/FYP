@@ -1,0 +1,3165 @@
+{
+  "contractName": "ProductTracker",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "productId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "manufacturer",
+          "type": "address"
+        }
+      ],
+      "name": "ProductRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "userAddress",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint8",
+          "name": "role",
+          "type": "uint8"
+        }
+      ],
+      "name": "UserRegistered",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function",
+      "constant": true
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "products",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "manufacturerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "productHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "isVerified",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function",
+      "constant": true
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "userRoles",
+      "outputs": [
+        {
+          "internalType": "enum ProductTracker.UserRole",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function",
+      "constant": true
+    },
+    {
+      "inputs": [],
+      "name": "initializeAdminRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_userAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "_role",
+          "type": "uint8"
+        }
+      ],
+      "name": "registerUser",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_productId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_productHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "registerProduct",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_productId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "verifyProduct",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function",
+      "constant": true
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.8.21+commit.d9974bed\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"productId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"manufacturer\",\"type\":\"address\"}],\"name\":\"ProductRegistered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"userAddress\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint8\",\"name\":\"role\",\"type\":\"uint8\"}],\"name\":\"UserRegistered\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"initializeAdminRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"products\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"manufacturerAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"productHash\",\"type\":\"bytes32\"},{\"internalType\":\"bool\",\"name\":\"isVerified\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_productId\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"_productHash\",\"type\":\"bytes32\"}],\"name\":\"registerProduct\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_userAddress\",\"type\":\"address\"},{\"internalType\":\"uint8\",\"name\":\"_role\",\"type\":\"uint8\"}],\"name\":\"registerUser\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"userRoles\",\"outputs\":[{\"internalType\":\"enum ProductTracker.UserRole\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_productId\",\"type\":\"bytes32\"}],\"name\":\"verifyProduct\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"A smart contract to track and verify product authenticity on the blockchain. This contract allows manufacturers to register products and consumers to verify them.\",\"kind\":\"dev\",\"methods\":{\"initializeAdminRole()\":{\"details\":\"Initializes the admin role for the contract owner. This function can only be called once by the contract owner.\"},\"registerProduct(bytes32,bytes32)\":{\"details\":\"Registers a new product on the blockchain. This function can only be called by a verified manufacturer.\",\"params\":{\"_productHash\":\"A cryptographic hash of the product's details.\",\"_productId\":\"A unique identifier for the product.\"}},\"registerUser(address,uint8)\":{\"details\":\"Registers a new user and assigns their role. This function can only be called by the contract owner.\",\"params\":{\"_role\":\"The role to assign (1=Admin, 2=Manufacturer, 3=Consumer).\",\"_userAddress\":\"The address of the user to register.\"}},\"verifyProduct(bytes32)\":{\"details\":\"Allows a consumer to verify a product's authenticity.\",\"params\":{\"_productId\":\"The unique identifier of the product.\"},\"returns\":{\"_0\":\"The complete Product struct if the product exists.\"}}},\"title\":\"ProductTracker\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ProductTracker.sol\":\"ProductTracker\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"project:/contracts/ProductTracker.sol\":{\"keccak256\":\"0xd72784e9f944b4f9594faa2d5b9e4a6581097a9f30cce5ab27ec3d74f09f3887\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://d2f7378582ccd1bf376bc77ea3f844ecd268a5fb7b40121c6e346cedc53fda5e\",\"dweb:/ipfs/QmYzaoyGCPhhHZfKWHw2kXA3RxLjd6fYjTw2K5mduLekYm\"]}},\"version\":1}",
+  "bytecode": "0x6080806040523461002857600180546001600160a81b031916331790556105ac908161002e8239f35b600080fdfe6080604081815260048036101561001557600080fd5b600092833560e01c90816322062d5a146103a85750806328689c6d146102e557806374d5e1001461028d57806379054391146102325780638da5cb5b146102055780639e9fa097146100ce5763eda459651461007057600080fd5b346100ca5760203660031901126100ca573582526002602081815292829020805460018201549282015460039092015493516001600160a01b03909116815293840191909152604083015260ff1615156060820152608090f35b8280fd5b5090346100ca57806003193601126100ca576100e861055b565b916024359260ff8416809403610201576001546001600160a01b039290831633036101af57841515806101a6575b156101735780851015610160575016908184528360205283208260ff198254161790557f8e18574f8a7333e6a87112742a55853a643e2f0550f4e1a3a2c3f1bb2994441d8380a380f35b634e487b7160e01b865260219052602485fd5b606490602085519162461bcd60e51b8352820152600d60248201526c24b73b30b634b2103937b6329760991b6044820152fd5b50808510610116565b608490602085519162461bcd60e51b8352820152602660248201527f4f6e6c7920746865206f776e65722063616e2063616c6c20746869732066756e60448201526531ba34b7b71760d11b6064820152fd5b8480fd5b50503461022e578160031936011261022e5760015490516001600160a01b039091168152602090f35b5080fd5b50346100ca5760203660031901126100ca573582526002602081815292829020805460018201549282015460039092015493516001600160a01b03909116815293840191909152604083015260ff1615156060820152608090f35b5091903461022e57602036600319011261022e576001600160a01b036102b161055b565b1682528160205260ff8183205416905191838210156102d257602083838152f35b634e487b7160e01b815260218452602490fd5b50346100ca57826003193601126100ca576001546001600160a01b03811691903383149081610399575b50156103415750825260208290528120805460ff19166001908117909155805460ff60a01b1916600160a01b17905580f35b608490602084519162461bcd60e51b8352820152602c60248201527f41646d696e20726f6c6520616c726561647920696e697469616c697a6564206f60448201526b39103737ba1037bbb732b91760a11b6064820152fd5b60ff915060a01c16153861030f565b84848492346100ca57816003193601126100ca5783359133845260209184835260ff828620541686811015610548576002036104f4575082845260028252808420546001600160a01b03919082166104b2578051916080830183811067ffffffffffffffff82111761049f579082916003949352338352848301904282528284019260243584526002606086019760018952898b525288209351166bffffffffffffffffffffffff60a01b845416178355516001830155516002820155019051151560ff8019835416911617905533907fc9484fe818367891478f62bbffa32d87f515bbcb8e28e2106e62c73335747baa8380a380f35b634e487b7160e01b875260418852602487fd5b5162461bcd60e51b8152808601839052601b60248201527f50726f6475637420616c726561647920726567697374657265642e00000000006044820152606490fd5b62461bcd60e51b8152858101839052602a60248201527f4f6e6c79206d616e756661637475726572732063616e2063616c6c207468697360448201526910333ab731ba34b7b71760b11b6064820152608490fd5b634e487b7160e01b865260218752602486fd5b600435906001600160a01b038216820361057157565b600080fdfea2646970667358221220b5f86196765ccf1dbcc9c5ebb9f6398b823da7ced404b08feba6b2a8682bf97164736f6c63430008150033",
+  "deployedBytecode": "0x6080604081815260048036101561001557600080fd5b600092833560e01c90816322062d5a146103a85750806328689c6d146102e557806374d5e1001461028d57806379054391146102325780638da5cb5b146102055780639e9fa097146100ce5763eda459651461007057600080fd5b346100ca5760203660031901126100ca573582526002602081815292829020805460018201549282015460039092015493516001600160a01b03909116815293840191909152604083015260ff1615156060820152608090f35b8280fd5b5090346100ca57806003193601126100ca576100e861055b565b916024359260ff8416809403610201576001546001600160a01b039290831633036101af57841515806101a6575b156101735780851015610160575016908184528360205283208260ff198254161790557f8e18574f8a7333e6a87112742a55853a643e2f0550f4e1a3a2c3f1bb2994441d8380a380f35b634e487b7160e01b865260219052602485fd5b606490602085519162461bcd60e51b8352820152600d60248201526c24b73b30b634b2103937b6329760991b6044820152fd5b50808510610116565b608490602085519162461bcd60e51b8352820152602660248201527f4f6e6c7920746865206f776e65722063616e2063616c6c20746869732066756e60448201526531ba34b7b71760d11b6064820152fd5b8480fd5b50503461022e578160031936011261022e5760015490516001600160a01b039091168152602090f35b5080fd5b50346100ca5760203660031901126100ca573582526002602081815292829020805460018201549282015460039092015493516001600160a01b03909116815293840191909152604083015260ff1615156060820152608090f35b5091903461022e57602036600319011261022e576001600160a01b036102b161055b565b1682528160205260ff8183205416905191838210156102d257602083838152f35b634e487b7160e01b815260218452602490fd5b50346100ca57826003193601126100ca576001546001600160a01b03811691903383149081610399575b50156103415750825260208290528120805460ff19166001908117909155805460ff60a01b1916600160a01b17905580f35b608490602084519162461bcd60e51b8352820152602c60248201527f41646d696e20726f6c6520616c726561647920696e697469616c697a6564206f60448201526b39103737ba1037bbb732b91760a11b6064820152fd5b60ff915060a01c16153861030f565b84848492346100ca57816003193601126100ca5783359133845260209184835260ff828620541686811015610548576002036104f4575082845260028252808420546001600160a01b03919082166104b2578051916080830183811067ffffffffffffffff82111761049f579082916003949352338352848301904282528284019260243584526002606086019760018952898b525288209351166bffffffffffffffffffffffff60a01b845416178355516001830155516002820155019051151560ff8019835416911617905533907fc9484fe818367891478f62bbffa32d87f515bbcb8e28e2106e62c73335747baa8380a380f35b634e487b7160e01b875260418852602487fd5b5162461bcd60e51b8152808601839052601b60248201527f50726f6475637420616c726561647920726567697374657265642e00000000006044820152606490fd5b62461bcd60e51b8152858101839052602a60248201527f4f6e6c79206d616e756661637475726572732063616e2063616c6c207468697360448201526910333ab731ba34b7b71760b11b6064820152608490fd5b634e487b7160e01b865260218752602486fd5b600435906001600160a01b038216820361057157565b600080fdfea2646970667358221220b5f86196765ccf1dbcc9c5ebb9f6398b823da7ced404b08feba6b2a8682bf97164736f6c63430008150033",
+  "immutableReferences": {},
+  "generatedSources": [],
+  "deployedGeneratedSources": [],
+  "sourceMap": "273:3800:0:-:0;;;;;;;676:5;273:3800;;-1:-1:-1;;;;;;273:3800:0;1446:10;273:3800;;;;;;;;;;;;;",
+  "deployedSourceMap": "273:3800:0:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;273:3800:0;;;;;;;3935:8;273:3800;;;;;;;;;;;4003:17;;273:3800;4022:19;;;273:3800;4043:18;;;;273:3800;;;-1:-1:-1;;;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;-1:-1:-1;;;;;273:3800:0;;;;788:10;:19;273:3800;;2634:18;;;:40;;;273:3800;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;2760:35;;;;273:3800;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;2634:40;2656:18;;;;2634:40;;273:3800;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;;;273:3800:0;;;;;;;;;;;;;;;;;;;-1:-1:-1;;273:3800:0;;;;;;;2025:43;273:3800;;;;;;;;;;;2025:43;;273:3800;2025:43;;;273:3800;2025:43;;;;273:3800;;;-1:-1:-1;;;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;273:3800:0;;;;-1:-1:-1;;;;;273:3800:0;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;1026:5;273:3800;-1:-1:-1;;;;;273:3800:0;;;;1012:10;:19;;;;:40;;273:3800;;;;;-1:-1:-1;273:3800:0;;;;;;;;;;-1:-1:-1;;273:3800:0;1026:5;273:3800;;;;;;;;-1:-1:-1;;;;273:3800:0;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;1012:40;273:3800;;;;;;1035:17;1012:40;;;273:3800;;;;;;;;;;;;;;;;;;1240:10;;273:3800;;;;;;;;;;;;;;;;;;;1255:21;1230:46;273:3800;;-1:-1:-1;273:3800:0;;;1255:21;273:3800;;;;;;-1:-1:-1;;;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;1240:10;273:3800;;3332:178;;;3412:15;;273:3800;;3332:178;;;273:3800;;;;;1255:21;3332:178;;;273:3800;;;;;;;;;;;;;;;;;;;;;;;;;;;;1255:21;273:3800;;;;;;;;;;;;;;;;;;;1240:10;3528:41;;;;;273:3800;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;-1:-1:-1;;;273:3800:0;;;;;;;;;;;;-1:-1:-1;;;;;273:3800:0;;;;;;:::o;:::-;;;",
+  "source": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.21;\r\n\r\n/**\r\n * @title ProductTracker\r\n * @dev A smart contract to track and verify product authenticity on the blockchain.\r\n * This contract allows manufacturers to register products and consumers to verify them.\r\n */\r\ncontract ProductTracker {\r\n    // Enum to define user roles\r\n    enum UserRole { None, Admin, Manufacturer, Consumer }\r\n\r\n    // Mapping to store user roles\r\n    mapping(address => UserRole) public userRoles;\r\n\r\n    // The address of the contract owner (admin)\r\n    address public owner;\r\n    \r\n    // A boolean to ensure the initial admin role can only be set once\r\n    bool private adminInitialized = false;\r\n\r\n    // Modifier to restrict access to the contract owner\r\n    modifier onlyOwner() {\r\n        require(msg.sender == owner, \"Only the owner can call this function.\");\r\n        _;\r\n    }\r\n    \r\n    // Modifier to restrict access to the contract owner for initialization\r\n    modifier onlyOwnerUninitialized() {\r\n        require(msg.sender == owner && !adminInitialized, \"Admin role already initialized or not owner.\");\r\n        _;\r\n    }\r\n\r\n    // Modifier to restrict access to a manufacturer\r\n    modifier onlyManufacturer() {\r\n        require(userRoles[msg.sender] == UserRole.Manufacturer, \"Only manufacturers can call this function.\");\r\n        _;\r\n    }\r\n\r\n    // Constructor to set the deployer as the contract owner\r\n    constructor() {\r\n        owner = msg.sender;\r\n    }\r\n\r\n    /**\r\n     * @dev Initializes the admin role for the contract owner.\r\n     * This function can only be called once by the contract owner.\r\n     */\r\n    function initializeAdminRole() public onlyOwnerUninitialized {\r\n        userRoles[owner] = UserRole.Admin;\r\n        adminInitialized = true;\r\n    }\r\n\r\n    // A struct to store immutable product information.\r\n    struct Product {\r\n        address manufacturerAddress;\r\n        uint256 timestamp;\r\n        bytes32 productHash;\r\n        bool isVerified;\r\n    }\r\n\r\n    // A mapping to store products.\r\n    mapping(bytes32 => Product) public products;\r\n\r\n    // Events\r\n    event ProductRegistered(bytes32 indexed productId, address indexed manufacturer);\r\n    event UserRegistered(address indexed userAddress, uint8 indexed role);\r\n\r\n    /**\r\n     * @dev Registers a new user and assigns their role.\r\n     * This function can only be called by the contract owner.\r\n     * @param _userAddress The address of the user to register.\r\n     * @param _role The role to assign (1=Admin, 2=Manufacturer, 3=Consumer).\r\n     */\r\n    function registerUser(address _userAddress, uint8 _role) public onlyOwner {\r\n        require(uint256(_role) > 0 && uint256(_role) < 4, \"Invalid role.\");\r\n        userRoles[_userAddress] = UserRole(_role);\r\n        emit UserRegistered(_userAddress, _role);\r\n    }\r\n\r\n    /**\r\n     * @dev Registers a new product on the blockchain.\r\n     * This function can only be called by a verified manufacturer.\r\n     * @param _productId A unique identifier for the product.\r\n     * @param _productHash A cryptographic hash of the product's details.\r\n     */\r\n    function registerProduct(bytes32 _productId, bytes32 _productHash) public onlyManufacturer {\r\n        require(products[_productId].manufacturerAddress == address(0), \"Product already registered.\");\r\n        \r\n        products[_productId] = Product({\r\n            manufacturerAddress: msg.sender,\r\n            timestamp: block.timestamp,\r\n            productHash: _productHash,\r\n            isVerified: true\r\n        });\r\n\r\n        emit ProductRegistered(_productId, msg.sender);\r\n    }\r\n\r\n    /**\r\n     * @dev Allows a consumer to verify a product's authenticity.\r\n     * @param _productId The unique identifier of the product.\r\n     * @return The complete Product struct if the product exists.\r\n     */\r\n    function verifyProduct(bytes32 _productId) public view returns (address, uint256, bytes32, bool) {\r\n        Product storage product = products[_productId];\r\n        return (product.manufacturerAddress, product.timestamp, product.productHash, product.isVerified);\r\n    }\r\n}\r\n",
+  "sourcePath": "C:\\Users\\Cyber World\\FYP\\REACT\\productauth\\smart-contract\\contracts\\ProductTracker.sol",
+  "ast": {
+    "absolutePath": "project:/contracts/ProductTracker.sol",
+    "exportedSymbols": {
+      "ProductTracker": [
+        229
+      ]
+    },
+    "id": 230,
+    "license": "MIT",
+    "nodeType": "SourceUnit",
+    "nodes": [
+      {
+        "id": 1,
+        "literals": [
+          "solidity",
+          "^",
+          "0.8",
+          ".21"
+        ],
+        "nodeType": "PragmaDirective",
+        "src": "33:24:0"
+      },
+      {
+        "abstract": false,
+        "baseContracts": [],
+        "canonicalName": "ProductTracker",
+        "contractDependencies": [],
+        "contractKind": "contract",
+        "documentation": {
+          "id": 2,
+          "nodeType": "StructuredDocumentation",
+          "src": "61:210:0",
+          "text": " @title ProductTracker\n @dev A smart contract to track and verify product authenticity on the blockchain.\n This contract allows manufacturers to register products and consumers to verify them."
+        },
+        "fullyImplemented": true,
+        "id": 229,
+        "linearizedBaseContracts": [
+          229
+        ],
+        "name": "ProductTracker",
+        "nameLocation": "282:14:0",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "canonicalName": "ProductTracker.UserRole",
+            "id": 7,
+            "members": [
+              {
+                "id": 3,
+                "name": "None",
+                "nameLocation": "354:4:0",
+                "nodeType": "EnumValue",
+                "src": "354:4:0"
+              },
+              {
+                "id": 4,
+                "name": "Admin",
+                "nameLocation": "360:5:0",
+                "nodeType": "EnumValue",
+                "src": "360:5:0"
+              },
+              {
+                "id": 5,
+                "name": "Manufacturer",
+                "nameLocation": "367:12:0",
+                "nodeType": "EnumValue",
+                "src": "367:12:0"
+              },
+              {
+                "id": 6,
+                "name": "Consumer",
+                "nameLocation": "381:8:0",
+                "nodeType": "EnumValue",
+                "src": "381:8:0"
+              }
+            ],
+            "name": "UserRole",
+            "nameLocation": "343:8:0",
+            "nodeType": "EnumDefinition",
+            "src": "338:53:0"
+          },
+          {
+            "constant": false,
+            "functionSelector": "74d5e100",
+            "id": 12,
+            "mutability": "mutable",
+            "name": "userRoles",
+            "nameLocation": "471:9:0",
+            "nodeType": "VariableDeclaration",
+            "scope": 229,
+            "src": "435:45:0",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_mapping$_t_address_$_t_enum$_UserRole_$7_$",
+              "typeString": "mapping(address => enum ProductTracker.UserRole)"
+            },
+            "typeName": {
+              "id": 11,
+              "keyName": "",
+              "keyNameLocation": "-1:-1:-1",
+              "keyType": {
+                "id": 8,
+                "name": "address",
+                "nodeType": "ElementaryTypeName",
+                "src": "443:7:0",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_address",
+                  "typeString": "address"
+                }
+              },
+              "nodeType": "Mapping",
+              "src": "435:28:0",
+              "typeDescriptions": {
+                "typeIdentifier": "t_mapping$_t_address_$_t_enum$_UserRole_$7_$",
+                "typeString": "mapping(address => enum ProductTracker.UserRole)"
+              },
+              "valueName": "",
+              "valueNameLocation": "-1:-1:-1",
+              "valueType": {
+                "id": 10,
+                "nodeType": "UserDefinedTypeName",
+                "pathNode": {
+                  "id": 9,
+                  "name": "UserRole",
+                  "nameLocations": [
+                    "454:8:0"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 7,
+                  "src": "454:8:0"
+                },
+                "referencedDeclaration": 7,
+                "src": "454:8:0",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_enum$_UserRole_$7",
+                  "typeString": "enum ProductTracker.UserRole"
+                }
+              }
+            },
+            "visibility": "public"
+          },
+          {
+            "constant": false,
+            "functionSelector": "8da5cb5b",
+            "id": 14,
+            "mutability": "mutable",
+            "name": "owner",
+            "nameLocation": "554:5:0",
+            "nodeType": "VariableDeclaration",
+            "scope": 229,
+            "src": "539:20:0",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_address",
+              "typeString": "address"
+            },
+            "typeName": {
+              "id": 13,
+              "name": "address",
+              "nodeType": "ElementaryTypeName",
+              "src": "539:7:0",
+              "stateMutability": "nonpayable",
+              "typeDescriptions": {
+                "typeIdentifier": "t_address",
+                "typeString": "address"
+              }
+            },
+            "visibility": "public"
+          },
+          {
+            "constant": false,
+            "id": 17,
+            "mutability": "mutable",
+            "name": "adminInitialized",
+            "nameLocation": "657:16:0",
+            "nodeType": "VariableDeclaration",
+            "scope": 229,
+            "src": "644:37:0",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_bool",
+              "typeString": "bool"
+            },
+            "typeName": {
+              "id": 15,
+              "name": "bool",
+              "nodeType": "ElementaryTypeName",
+              "src": "644:4:0",
+              "typeDescriptions": {
+                "typeIdentifier": "t_bool",
+                "typeString": "bool"
+              }
+            },
+            "value": {
+              "hexValue": "66616c7365",
+              "id": 16,
+              "isConstant": false,
+              "isLValue": false,
+              "isPure": true,
+              "kind": "bool",
+              "lValueRequested": false,
+              "nodeType": "Literal",
+              "src": "676:5:0",
+              "typeDescriptions": {
+                "typeIdentifier": "t_bool",
+                "typeString": "bool"
+              },
+              "value": "false"
+            },
+            "visibility": "private"
+          },
+          {
+            "body": {
+              "id": 28,
+              "nodeType": "Block",
+              "src": "769:101:0",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        "id": 23,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "expression": {
+                            "id": 20,
+                            "name": "msg",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 4294967281,
+                            "src": "788:3:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_magic_message",
+                              "typeString": "msg"
+                            }
+                          },
+                          "id": 21,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "792:6:0",
+                          "memberName": "sender",
+                          "nodeType": "MemberAccess",
+                          "src": "788:10:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "==",
+                        "rightExpression": {
+                          "id": 22,
+                          "name": "owner",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 14,
+                          "src": "802:5:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "src": "788:19:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "4f6e6c7920746865206f776e65722063616e2063616c6c20746869732066756e6374696f6e2e",
+                        "id": 24,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "809:40:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_1ce54c590278d41ba5ce8292579cd4a64d0d80c18e44a2f19b136f314ad5b4fb",
+                          "typeString": "literal_string \"Only the owner can call this function.\""
+                        },
+                        "value": "Only the owner can call this function."
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_1ce54c590278d41ba5ce8292579cd4a64d0d80c18e44a2f19b136f314ad5b4fb",
+                          "typeString": "literal_string \"Only the owner can call this function.\""
+                        }
+                      ],
+                      "id": 19,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "780:7:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 25,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "780:70:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 26,
+                  "nodeType": "ExpressionStatement",
+                  "src": "780:70:0"
+                },
+                {
+                  "id": 27,
+                  "nodeType": "PlaceholderStatement",
+                  "src": "861:1:0"
+                }
+              ]
+            },
+            "id": 29,
+            "name": "onlyOwner",
+            "nameLocation": "757:9:0",
+            "nodeType": "ModifierDefinition",
+            "parameters": {
+              "id": 18,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "766:2:0"
+            },
+            "src": "748:122:0",
+            "virtual": false,
+            "visibility": "internal"
+          },
+          {
+            "body": {
+              "id": 43,
+              "nodeType": "Block",
+              "src": "993:128:0",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        "id": 38,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "commonType": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          },
+                          "id": 35,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "leftExpression": {
+                            "expression": {
+                              "id": 32,
+                              "name": "msg",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967281,
+                              "src": "1012:3:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_magic_message",
+                                "typeString": "msg"
+                              }
+                            },
+                            "id": 33,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "1016:6:0",
+                            "memberName": "sender",
+                            "nodeType": "MemberAccess",
+                            "src": "1012:10:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_address",
+                              "typeString": "address"
+                            }
+                          },
+                          "nodeType": "BinaryOperation",
+                          "operator": "==",
+                          "rightExpression": {
+                            "id": 34,
+                            "name": "owner",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 14,
+                            "src": "1026:5:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_address",
+                              "typeString": "address"
+                            }
+                          },
+                          "src": "1012:19:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "&&",
+                        "rightExpression": {
+                          "id": 37,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "nodeType": "UnaryOperation",
+                          "operator": "!",
+                          "prefix": true,
+                          "src": "1035:17:0",
+                          "subExpression": {
+                            "id": 36,
+                            "name": "adminInitialized",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 17,
+                            "src": "1036:16:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bool",
+                              "typeString": "bool"
+                            }
+                          },
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "src": "1012:40:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "41646d696e20726f6c6520616c726561647920696e697469616c697a6564206f72206e6f74206f776e65722e",
+                        "id": 39,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1054:46:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_f407ffe72ab83cc09656b15652eb74465f599916c94a095d1b0e61cc5179c733",
+                          "typeString": "literal_string \"Admin role already initialized or not owner.\""
+                        },
+                        "value": "Admin role already initialized or not owner."
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_f407ffe72ab83cc09656b15652eb74465f599916c94a095d1b0e61cc5179c733",
+                          "typeString": "literal_string \"Admin role already initialized or not owner.\""
+                        }
+                      ],
+                      "id": 31,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1004:7:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 40,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1004:97:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 41,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1004:97:0"
+                },
+                {
+                  "id": 42,
+                  "nodeType": "PlaceholderStatement",
+                  "src": "1112:1:0"
+                }
+              ]
+            },
+            "id": 44,
+            "name": "onlyOwnerUninitialized",
+            "nameLocation": "968:22:0",
+            "nodeType": "ModifierDefinition",
+            "parameters": {
+              "id": 30,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "990:2:0"
+            },
+            "src": "959:162:0",
+            "virtual": false,
+            "visibility": "internal"
+          },
+          {
+            "body": {
+              "id": 58,
+              "nodeType": "Block",
+              "src": "1211:132:0",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_enum$_UserRole_$7",
+                          "typeString": "enum ProductTracker.UserRole"
+                        },
+                        "id": 53,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "baseExpression": {
+                            "id": 47,
+                            "name": "userRoles",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 12,
+                            "src": "1230:9:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_mapping$_t_address_$_t_enum$_UserRole_$7_$",
+                              "typeString": "mapping(address => enum ProductTracker.UserRole)"
+                            }
+                          },
+                          "id": 50,
+                          "indexExpression": {
+                            "expression": {
+                              "id": 48,
+                              "name": "msg",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967281,
+                              "src": "1240:3:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_magic_message",
+                                "typeString": "msg"
+                              }
+                            },
+                            "id": 49,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "1244:6:0",
+                            "memberName": "sender",
+                            "nodeType": "MemberAccess",
+                            "src": "1240:10:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_address",
+                              "typeString": "address"
+                            }
+                          },
+                          "isConstant": false,
+                          "isLValue": true,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "nodeType": "IndexAccess",
+                          "src": "1230:21:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_enum$_UserRole_$7",
+                            "typeString": "enum ProductTracker.UserRole"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "==",
+                        "rightExpression": {
+                          "expression": {
+                            "id": 51,
+                            "name": "UserRole",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 7,
+                            "src": "1255:8:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_enum$_UserRole_$7_$",
+                              "typeString": "type(enum ProductTracker.UserRole)"
+                            }
+                          },
+                          "id": 52,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "lValueRequested": false,
+                          "memberLocation": "1264:12:0",
+                          "memberName": "Manufacturer",
+                          "nodeType": "MemberAccess",
+                          "referencedDeclaration": 5,
+                          "src": "1255:21:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_enum$_UserRole_$7",
+                            "typeString": "enum ProductTracker.UserRole"
+                          }
+                        },
+                        "src": "1230:46:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "4f6e6c79206d616e756661637475726572732063616e2063616c6c20746869732066756e6374696f6e2e",
+                        "id": 54,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1278:44:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_b966ca14e85b5498bc863c846948deb75c3118cfc3e8eb1ea54af304c442d2e2",
+                          "typeString": "literal_string \"Only manufacturers can call this function.\""
+                        },
+                        "value": "Only manufacturers can call this function."
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_b966ca14e85b5498bc863c846948deb75c3118cfc3e8eb1ea54af304c442d2e2",
+                          "typeString": "literal_string \"Only manufacturers can call this function.\""
+                        }
+                      ],
+                      "id": 46,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1222:7:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 55,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1222:101:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 56,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1222:101:0"
+                },
+                {
+                  "id": 57,
+                  "nodeType": "PlaceholderStatement",
+                  "src": "1334:1:0"
+                }
+              ]
+            },
+            "id": 59,
+            "name": "onlyManufacturer",
+            "nameLocation": "1192:16:0",
+            "nodeType": "ModifierDefinition",
+            "parameters": {
+              "id": 45,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1208:2:0"
+            },
+            "src": "1183:160:0",
+            "virtual": false,
+            "visibility": "internal"
+          },
+          {
+            "body": {
+              "id": 67,
+              "nodeType": "Block",
+              "src": "1427:37:0",
+              "statements": [
+                {
+                  "expression": {
+                    "id": 65,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "id": 62,
+                      "name": "owner",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 14,
+                      "src": "1438:5:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "expression": {
+                        "id": 63,
+                        "name": "msg",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 4294967281,
+                        "src": "1446:3:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_magic_message",
+                          "typeString": "msg"
+                        }
+                      },
+                      "id": 64,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "1450:6:0",
+                      "memberName": "sender",
+                      "nodeType": "MemberAccess",
+                      "src": "1446:10:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "src": "1438:18:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "id": 66,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1438:18:0"
+                }
+              ]
+            },
+            "id": 68,
+            "implemented": true,
+            "kind": "constructor",
+            "modifiers": [],
+            "name": "",
+            "nameLocation": "-1:-1:-1",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 60,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1424:2:0"
+            },
+            "returnParameters": {
+              "id": 61,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1427:0:0"
+            },
+            "scope": 229,
+            "src": "1413:51:0",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 85,
+              "nodeType": "Block",
+              "src": "1684:86:0",
+              "statements": [
+                {
+                  "expression": {
+                    "id": 79,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "baseExpression": {
+                        "id": 74,
+                        "name": "userRoles",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 12,
+                        "src": "1695:9:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_mapping$_t_address_$_t_enum$_UserRole_$7_$",
+                          "typeString": "mapping(address => enum ProductTracker.UserRole)"
+                        }
+                      },
+                      "id": 76,
+                      "indexExpression": {
+                        "id": 75,
+                        "name": "owner",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 14,
+                        "src": "1705:5:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      "isConstant": false,
+                      "isLValue": true,
+                      "isPure": false,
+                      "lValueRequested": true,
+                      "nodeType": "IndexAccess",
+                      "src": "1695:16:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_enum$_UserRole_$7",
+                        "typeString": "enum ProductTracker.UserRole"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "expression": {
+                        "id": 77,
+                        "name": "UserRole",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 7,
+                        "src": "1714:8:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_enum$_UserRole_$7_$",
+                          "typeString": "type(enum ProductTracker.UserRole)"
+                        }
+                      },
+                      "id": 78,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": true,
+                      "lValueRequested": false,
+                      "memberLocation": "1723:5:0",
+                      "memberName": "Admin",
+                      "nodeType": "MemberAccess",
+                      "referencedDeclaration": 4,
+                      "src": "1714:14:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_enum$_UserRole_$7",
+                        "typeString": "enum ProductTracker.UserRole"
+                      }
+                    },
+                    "src": "1695:33:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_enum$_UserRole_$7",
+                      "typeString": "enum ProductTracker.UserRole"
+                    }
+                  },
+                  "id": 80,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1695:33:0"
+                },
+                {
+                  "expression": {
+                    "id": 83,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "id": 81,
+                      "name": "adminInitialized",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 17,
+                      "src": "1739:16:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bool",
+                        "typeString": "bool"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "hexValue": "74727565",
+                      "id": 82,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": true,
+                      "kind": "bool",
+                      "lValueRequested": false,
+                      "nodeType": "Literal",
+                      "src": "1758:4:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bool",
+                        "typeString": "bool"
+                      },
+                      "value": "true"
+                    },
+                    "src": "1739:23:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "id": 84,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1739:23:0"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 69,
+              "nodeType": "StructuredDocumentation",
+              "src": "1472:145:0",
+              "text": " @dev Initializes the admin role for the contract owner.\n This function can only be called once by the contract owner."
+            },
+            "functionSelector": "28689c6d",
+            "id": 86,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [
+              {
+                "id": 72,
+                "kind": "modifierInvocation",
+                "modifierName": {
+                  "id": 71,
+                  "name": "onlyOwnerUninitialized",
+                  "nameLocations": [
+                    "1661:22:0"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 44,
+                  "src": "1661:22:0"
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "1661:22:0"
+              }
+            ],
+            "name": "initializeAdminRole",
+            "nameLocation": "1632:19:0",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 70,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1651:2:0"
+            },
+            "returnParameters": {
+              "id": 73,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1684:0:0"
+            },
+            "scope": 229,
+            "src": "1623:147:0",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "canonicalName": "ProductTracker.Product",
+            "id": 95,
+            "members": [
+              {
+                "constant": false,
+                "id": 88,
+                "mutability": "mutable",
+                "name": "manufacturerAddress",
+                "nameLocation": "1869:19:0",
+                "nodeType": "VariableDeclaration",
+                "scope": 95,
+                "src": "1861:27:0",
+                "stateVariable": false,
+                "storageLocation": "default",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_address",
+                  "typeString": "address"
+                },
+                "typeName": {
+                  "id": 87,
+                  "name": "address",
+                  "nodeType": "ElementaryTypeName",
+                  "src": "1861:7:0",
+                  "stateMutability": "nonpayable",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  }
+                },
+                "visibility": "internal"
+              },
+              {
+                "constant": false,
+                "id": 90,
+                "mutability": "mutable",
+                "name": "timestamp",
+                "nameLocation": "1907:9:0",
+                "nodeType": "VariableDeclaration",
+                "scope": 95,
+                "src": "1899:17:0",
+                "stateVariable": false,
+                "storageLocation": "default",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_uint256",
+                  "typeString": "uint256"
+                },
+                "typeName": {
+                  "id": 89,
+                  "name": "uint256",
+                  "nodeType": "ElementaryTypeName",
+                  "src": "1899:7:0",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  }
+                },
+                "visibility": "internal"
+              },
+              {
+                "constant": false,
+                "id": 92,
+                "mutability": "mutable",
+                "name": "productHash",
+                "nameLocation": "1935:11:0",
+                "nodeType": "VariableDeclaration",
+                "scope": 95,
+                "src": "1927:19:0",
+                "stateVariable": false,
+                "storageLocation": "default",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_bytes32",
+                  "typeString": "bytes32"
+                },
+                "typeName": {
+                  "id": 91,
+                  "name": "bytes32",
+                  "nodeType": "ElementaryTypeName",
+                  "src": "1927:7:0",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  }
+                },
+                "visibility": "internal"
+              },
+              {
+                "constant": false,
+                "id": 94,
+                "mutability": "mutable",
+                "name": "isVerified",
+                "nameLocation": "1962:10:0",
+                "nodeType": "VariableDeclaration",
+                "scope": 95,
+                "src": "1957:15:0",
+                "stateVariable": false,
+                "storageLocation": "default",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_bool",
+                  "typeString": "bool"
+                },
+                "typeName": {
+                  "id": 93,
+                  "name": "bool",
+                  "nodeType": "ElementaryTypeName",
+                  "src": "1957:4:0",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
+                  }
+                },
+                "visibility": "internal"
+              }
+            ],
+            "name": "Product",
+            "nameLocation": "1842:7:0",
+            "nodeType": "StructDefinition",
+            "scope": 229,
+            "src": "1835:145:0",
+            "visibility": "public"
+          },
+          {
+            "constant": false,
+            "functionSelector": "79054391",
+            "id": 100,
+            "mutability": "mutable",
+            "name": "products",
+            "nameLocation": "2060:8:0",
+            "nodeType": "VariableDeclaration",
+            "scope": 229,
+            "src": "2025:43:0",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_mapping$_t_bytes32_$_t_struct$_Product_$95_storage_$",
+              "typeString": "mapping(bytes32 => struct ProductTracker.Product)"
+            },
+            "typeName": {
+              "id": 99,
+              "keyName": "",
+              "keyNameLocation": "-1:-1:-1",
+              "keyType": {
+                "id": 96,
+                "name": "bytes32",
+                "nodeType": "ElementaryTypeName",
+                "src": "2033:7:0",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_bytes32",
+                  "typeString": "bytes32"
+                }
+              },
+              "nodeType": "Mapping",
+              "src": "2025:27:0",
+              "typeDescriptions": {
+                "typeIdentifier": "t_mapping$_t_bytes32_$_t_struct$_Product_$95_storage_$",
+                "typeString": "mapping(bytes32 => struct ProductTracker.Product)"
+              },
+              "valueName": "",
+              "valueNameLocation": "-1:-1:-1",
+              "valueType": {
+                "id": 98,
+                "nodeType": "UserDefinedTypeName",
+                "pathNode": {
+                  "id": 97,
+                  "name": "Product",
+                  "nameLocations": [
+                    "2044:7:0"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 95,
+                  "src": "2044:7:0"
+                },
+                "referencedDeclaration": 95,
+                "src": "2044:7:0",
+                "typeDescriptions": {
+                  "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                  "typeString": "struct ProductTracker.Product"
+                }
+              }
+            },
+            "visibility": "public"
+          },
+          {
+            "anonymous": false,
+            "eventSelector": "c9484fe818367891478f62bbffa32d87f515bbcb8e28e2106e62c73335747baa",
+            "id": 106,
+            "name": "ProductRegistered",
+            "nameLocation": "2098:17:0",
+            "nodeType": "EventDefinition",
+            "parameters": {
+              "id": 105,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 102,
+                  "indexed": true,
+                  "mutability": "mutable",
+                  "name": "productId",
+                  "nameLocation": "2132:9:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 106,
+                  "src": "2116:25:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  },
+                  "typeName": {
+                    "id": 101,
+                    "name": "bytes32",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2116:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes32",
+                      "typeString": "bytes32"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 104,
+                  "indexed": true,
+                  "mutability": "mutable",
+                  "name": "manufacturer",
+                  "nameLocation": "2159:12:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 106,
+                  "src": "2143:28:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 103,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2143:7:0",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "2115:57:0"
+            },
+            "src": "2092:81:0"
+          },
+          {
+            "anonymous": false,
+            "eventSelector": "8e18574f8a7333e6a87112742a55853a643e2f0550f4e1a3a2c3f1bb2994441d",
+            "id": 112,
+            "name": "UserRegistered",
+            "nameLocation": "2185:14:0",
+            "nodeType": "EventDefinition",
+            "parameters": {
+              "id": 111,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 108,
+                  "indexed": true,
+                  "mutability": "mutable",
+                  "name": "userAddress",
+                  "nameLocation": "2216:11:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 112,
+                  "src": "2200:27:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 107,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2200:7:0",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 110,
+                  "indexed": true,
+                  "mutability": "mutable",
+                  "name": "role",
+                  "nameLocation": "2243:4:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 112,
+                  "src": "2229:18:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint8",
+                    "typeString": "uint8"
+                  },
+                  "typeName": {
+                    "id": 109,
+                    "name": "uint8",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2229:5:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint8",
+                      "typeString": "uint8"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "2199:49:0"
+            },
+            "src": "2179:70:0"
+          },
+          {
+            "body": {
+              "id": 152,
+              "nodeType": "Block",
+              "src": "2615:188:0",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        "id": 135,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "commonType": {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          },
+                          "id": 128,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "leftExpression": {
+                            "arguments": [
+                              {
+                                "id": 125,
+                                "name": "_role",
+                                "nodeType": "Identifier",
+                                "overloadedDeclarations": [],
+                                "referencedDeclaration": 117,
+                                "src": "2642:5:0",
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_uint8",
+                                  "typeString": "uint8"
+                                }
+                              }
+                            ],
+                            "expression": {
+                              "argumentTypes": [
+                                {
+                                  "typeIdentifier": "t_uint8",
+                                  "typeString": "uint8"
+                                }
+                              ],
+                              "id": 124,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "lValueRequested": false,
+                              "nodeType": "ElementaryTypeNameExpression",
+                              "src": "2634:7:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_type$_t_uint256_$",
+                                "typeString": "type(uint256)"
+                              },
+                              "typeName": {
+                                "id": 123,
+                                "name": "uint256",
+                                "nodeType": "ElementaryTypeName",
+                                "src": "2634:7:0",
+                                "typeDescriptions": {}
+                              }
+                            },
+                            "id": 126,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "kind": "typeConversion",
+                            "lValueRequested": false,
+                            "nameLocations": [],
+                            "names": [],
+                            "nodeType": "FunctionCall",
+                            "src": "2634:14:0",
+                            "tryCall": false,
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_uint256",
+                              "typeString": "uint256"
+                            }
+                          },
+                          "nodeType": "BinaryOperation",
+                          "operator": ">",
+                          "rightExpression": {
+                            "hexValue": "30",
+                            "id": 127,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "kind": "number",
+                            "lValueRequested": false,
+                            "nodeType": "Literal",
+                            "src": "2651:1:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_rational_0_by_1",
+                              "typeString": "int_const 0"
+                            },
+                            "value": "0"
+                          },
+                          "src": "2634:18:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "&&",
+                        "rightExpression": {
+                          "commonType": {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          },
+                          "id": 134,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "leftExpression": {
+                            "arguments": [
+                              {
+                                "id": 131,
+                                "name": "_role",
+                                "nodeType": "Identifier",
+                                "overloadedDeclarations": [],
+                                "referencedDeclaration": 117,
+                                "src": "2664:5:0",
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_uint8",
+                                  "typeString": "uint8"
+                                }
+                              }
+                            ],
+                            "expression": {
+                              "argumentTypes": [
+                                {
+                                  "typeIdentifier": "t_uint8",
+                                  "typeString": "uint8"
+                                }
+                              ],
+                              "id": 130,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "lValueRequested": false,
+                              "nodeType": "ElementaryTypeNameExpression",
+                              "src": "2656:7:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_type$_t_uint256_$",
+                                "typeString": "type(uint256)"
+                              },
+                              "typeName": {
+                                "id": 129,
+                                "name": "uint256",
+                                "nodeType": "ElementaryTypeName",
+                                "src": "2656:7:0",
+                                "typeDescriptions": {}
+                              }
+                            },
+                            "id": 132,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "kind": "typeConversion",
+                            "lValueRequested": false,
+                            "nameLocations": [],
+                            "names": [],
+                            "nodeType": "FunctionCall",
+                            "src": "2656:14:0",
+                            "tryCall": false,
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_uint256",
+                              "typeString": "uint256"
+                            }
+                          },
+                          "nodeType": "BinaryOperation",
+                          "operator": "<",
+                          "rightExpression": {
+                            "hexValue": "34",
+                            "id": 133,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "kind": "number",
+                            "lValueRequested": false,
+                            "nodeType": "Literal",
+                            "src": "2673:1:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_rational_4_by_1",
+                              "typeString": "int_const 4"
+                            },
+                            "value": "4"
+                          },
+                          "src": "2656:18:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "src": "2634:40:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "496e76616c696420726f6c652e",
+                        "id": 136,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "2676:15:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_36fed38b137fde4298c1de9e19f1a810971aace2c8e9a198987faaa83bd4674a",
+                          "typeString": "literal_string \"Invalid role.\""
+                        },
+                        "value": "Invalid role."
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_36fed38b137fde4298c1de9e19f1a810971aace2c8e9a198987faaa83bd4674a",
+                          "typeString": "literal_string \"Invalid role.\""
+                        }
+                      ],
+                      "id": 122,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "2626:7:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 137,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2626:66:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 138,
+                  "nodeType": "ExpressionStatement",
+                  "src": "2626:66:0"
+                },
+                {
+                  "expression": {
+                    "id": 145,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "baseExpression": {
+                        "id": 139,
+                        "name": "userRoles",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 12,
+                        "src": "2703:9:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_mapping$_t_address_$_t_enum$_UserRole_$7_$",
+                          "typeString": "mapping(address => enum ProductTracker.UserRole)"
+                        }
+                      },
+                      "id": 141,
+                      "indexExpression": {
+                        "id": 140,
+                        "name": "_userAddress",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 115,
+                        "src": "2713:12:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      "isConstant": false,
+                      "isLValue": true,
+                      "isPure": false,
+                      "lValueRequested": true,
+                      "nodeType": "IndexAccess",
+                      "src": "2703:23:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_enum$_UserRole_$7",
+                        "typeString": "enum ProductTracker.UserRole"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "arguments": [
+                        {
+                          "id": 143,
+                          "name": "_role",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 117,
+                          "src": "2738:5:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_uint8",
+                            "typeString": "uint8"
+                          }
+                        }
+                      ],
+                      "expression": {
+                        "argumentTypes": [
+                          {
+                            "typeIdentifier": "t_uint8",
+                            "typeString": "uint8"
+                          }
+                        ],
+                        "id": 142,
+                        "name": "UserRole",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 7,
+                        "src": "2729:8:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_enum$_UserRole_$7_$",
+                          "typeString": "type(enum ProductTracker.UserRole)"
+                        }
+                      },
+                      "id": 144,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "kind": "typeConversion",
+                      "lValueRequested": false,
+                      "nameLocations": [],
+                      "names": [],
+                      "nodeType": "FunctionCall",
+                      "src": "2729:15:0",
+                      "tryCall": false,
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_enum$_UserRole_$7",
+                        "typeString": "enum ProductTracker.UserRole"
+                      }
+                    },
+                    "src": "2703:41:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_enum$_UserRole_$7",
+                      "typeString": "enum ProductTracker.UserRole"
+                    }
+                  },
+                  "id": 146,
+                  "nodeType": "ExpressionStatement",
+                  "src": "2703:41:0"
+                },
+                {
+                  "eventCall": {
+                    "arguments": [
+                      {
+                        "id": 148,
+                        "name": "_userAddress",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 115,
+                        "src": "2775:12:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      {
+                        "id": 149,
+                        "name": "_role",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 117,
+                        "src": "2789:5:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_uint8",
+                          "typeString": "uint8"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        {
+                          "typeIdentifier": "t_uint8",
+                          "typeString": "uint8"
+                        }
+                      ],
+                      "id": 147,
+                      "name": "UserRegistered",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 112,
+                      "src": "2760:14:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_event_nonpayable$_t_address_$_t_uint8_$returns$__$",
+                        "typeString": "function (address,uint8)"
+                      }
+                    },
+                    "id": 150,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2760:35:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 151,
+                  "nodeType": "EmitStatement",
+                  "src": "2755:40:0"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 113,
+              "nodeType": "StructuredDocumentation",
+              "src": "2257:278:0",
+              "text": " @dev Registers a new user and assigns their role.\n This function can only be called by the contract owner.\n @param _userAddress The address of the user to register.\n @param _role The role to assign (1=Admin, 2=Manufacturer, 3=Consumer)."
+            },
+            "functionSelector": "9e9fa097",
+            "id": 153,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [
+              {
+                "id": 120,
+                "kind": "modifierInvocation",
+                "modifierName": {
+                  "id": 119,
+                  "name": "onlyOwner",
+                  "nameLocations": [
+                    "2605:9:0"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 29,
+                  "src": "2605:9:0"
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "2605:9:0"
+              }
+            ],
+            "name": "registerUser",
+            "nameLocation": "2550:12:0",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 118,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 115,
+                  "mutability": "mutable",
+                  "name": "_userAddress",
+                  "nameLocation": "2571:12:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 153,
+                  "src": "2563:20:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 114,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2563:7:0",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 117,
+                  "mutability": "mutable",
+                  "name": "_role",
+                  "nameLocation": "2591:5:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 153,
+                  "src": "2585:11:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint8",
+                    "typeString": "uint8"
+                  },
+                  "typeName": {
+                    "id": 116,
+                    "name": "uint8",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2585:5:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint8",
+                      "typeString": "uint8"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "2562:35:0"
+            },
+            "returnParameters": {
+              "id": 121,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2615:0:0"
+            },
+            "scope": 229,
+            "src": "2541:262:0",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 195,
+              "nodeType": "Block",
+              "src": "3183:394:0",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        "id": 172,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "expression": {
+                            "baseExpression": {
+                              "id": 164,
+                              "name": "products",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 100,
+                              "src": "3202:8:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_mapping$_t_bytes32_$_t_struct$_Product_$95_storage_$",
+                                "typeString": "mapping(bytes32 => struct ProductTracker.Product storage ref)"
+                              }
+                            },
+                            "id": 166,
+                            "indexExpression": {
+                              "id": 165,
+                              "name": "_productId",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 156,
+                              "src": "3211:10:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_bytes32",
+                                "typeString": "bytes32"
+                              }
+                            },
+                            "isConstant": false,
+                            "isLValue": true,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "nodeType": "IndexAccess",
+                            "src": "3202:20:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_struct$_Product_$95_storage",
+                              "typeString": "struct ProductTracker.Product storage ref"
+                            }
+                          },
+                          "id": 167,
+                          "isConstant": false,
+                          "isLValue": true,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "3223:19:0",
+                          "memberName": "manufacturerAddress",
+                          "nodeType": "MemberAccess",
+                          "referencedDeclaration": 88,
+                          "src": "3202:40:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "==",
+                        "rightExpression": {
+                          "arguments": [
+                            {
+                              "hexValue": "30",
+                              "id": 170,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "kind": "number",
+                              "lValueRequested": false,
+                              "nodeType": "Literal",
+                              "src": "3254:1:0",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              },
+                              "value": "0"
+                            }
+                          ],
+                          "expression": {
+                            "argumentTypes": [
+                              {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              }
+                            ],
+                            "id": 169,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "3246:7:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_address_$",
+                              "typeString": "type(address)"
+                            },
+                            "typeName": {
+                              "id": 168,
+                              "name": "address",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "3246:7:0",
+                              "typeDescriptions": {}
+                            }
+                          },
+                          "id": 171,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "typeConversion",
+                          "lValueRequested": false,
+                          "nameLocations": [],
+                          "names": [],
+                          "nodeType": "FunctionCall",
+                          "src": "3246:10:0",
+                          "tryCall": false,
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "src": "3202:54:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "50726f6475637420616c726561647920726567697374657265642e",
+                        "id": 173,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "3258:29:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_074a6ceb74de0184b6b48d386087295655241e57a39d219b0bc9a580d16948b2",
+                          "typeString": "literal_string \"Product already registered.\""
+                        },
+                        "value": "Product already registered."
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_074a6ceb74de0184b6b48d386087295655241e57a39d219b0bc9a580d16948b2",
+                          "typeString": "literal_string \"Product already registered.\""
+                        }
+                      ],
+                      "id": 163,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "3194:7:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 174,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "3194:94:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 175,
+                  "nodeType": "ExpressionStatement",
+                  "src": "3194:94:0"
+                },
+                {
+                  "expression": {
+                    "id": 187,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "baseExpression": {
+                        "id": 176,
+                        "name": "products",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 100,
+                        "src": "3309:8:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_mapping$_t_bytes32_$_t_struct$_Product_$95_storage_$",
+                          "typeString": "mapping(bytes32 => struct ProductTracker.Product storage ref)"
+                        }
+                      },
+                      "id": 178,
+                      "indexExpression": {
+                        "id": 177,
+                        "name": "_productId",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 156,
+                        "src": "3318:10:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes32",
+                          "typeString": "bytes32"
+                        }
+                      },
+                      "isConstant": false,
+                      "isLValue": true,
+                      "isPure": false,
+                      "lValueRequested": true,
+                      "nodeType": "IndexAccess",
+                      "src": "3309:20:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_struct$_Product_$95_storage",
+                        "typeString": "struct ProductTracker.Product storage ref"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "arguments": [
+                        {
+                          "expression": {
+                            "id": 180,
+                            "name": "msg",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 4294967281,
+                            "src": "3376:3:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_magic_message",
+                              "typeString": "msg"
+                            }
+                          },
+                          "id": 181,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "3380:6:0",
+                          "memberName": "sender",
+                          "nodeType": "MemberAccess",
+                          "src": "3376:10:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        {
+                          "expression": {
+                            "id": 182,
+                            "name": "block",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 4294967292,
+                            "src": "3412:5:0",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_magic_block",
+                              "typeString": "block"
+                            }
+                          },
+                          "id": 183,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "3418:9:0",
+                          "memberName": "timestamp",
+                          "nodeType": "MemberAccess",
+                          "src": "3412:15:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          }
+                        },
+                        {
+                          "id": 184,
+                          "name": "_productHash",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 158,
+                          "src": "3455:12:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bytes32",
+                            "typeString": "bytes32"
+                          }
+                        },
+                        {
+                          "hexValue": "74727565",
+                          "id": 185,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "bool",
+                          "lValueRequested": false,
+                          "nodeType": "Literal",
+                          "src": "3494:4:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          },
+                          "value": "true"
+                        }
+                      ],
+                      "expression": {
+                        "argumentTypes": [
+                          {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          },
+                          {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          },
+                          {
+                            "typeIdentifier": "t_bytes32",
+                            "typeString": "bytes32"
+                          },
+                          {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        ],
+                        "id": 179,
+                        "name": "Product",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 95,
+                        "src": "3332:7:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_struct$_Product_$95_storage_ptr_$",
+                          "typeString": "type(struct ProductTracker.Product storage pointer)"
+                        }
+                      },
+                      "id": 186,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "kind": "structConstructorCall",
+                      "lValueRequested": false,
+                      "nameLocations": [
+                        "3355:19:0",
+                        "3401:9:0",
+                        "3442:11:0",
+                        "3482:10:0"
+                      ],
+                      "names": [
+                        "manufacturerAddress",
+                        "timestamp",
+                        "productHash",
+                        "isVerified"
+                      ],
+                      "nodeType": "FunctionCall",
+                      "src": "3332:178:0",
+                      "tryCall": false,
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_struct$_Product_$95_memory_ptr",
+                        "typeString": "struct ProductTracker.Product memory"
+                      }
+                    },
+                    "src": "3309:201:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_struct$_Product_$95_storage",
+                      "typeString": "struct ProductTracker.Product storage ref"
+                    }
+                  },
+                  "id": 188,
+                  "nodeType": "ExpressionStatement",
+                  "src": "3309:201:0"
+                },
+                {
+                  "eventCall": {
+                    "arguments": [
+                      {
+                        "id": 190,
+                        "name": "_productId",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 156,
+                        "src": "3546:10:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes32",
+                          "typeString": "bytes32"
+                        }
+                      },
+                      {
+                        "expression": {
+                          "id": 191,
+                          "name": "msg",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 4294967281,
+                          "src": "3558:3:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_magic_message",
+                            "typeString": "msg"
+                          }
+                        },
+                        "id": 192,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "memberLocation": "3562:6:0",
+                        "memberName": "sender",
+                        "nodeType": "MemberAccess",
+                        "src": "3558:10:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bytes32",
+                          "typeString": "bytes32"
+                        },
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      ],
+                      "id": 189,
+                      "name": "ProductRegistered",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 106,
+                      "src": "3528:17:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_event_nonpayable$_t_bytes32_$_t_address_$returns$__$",
+                        "typeString": "function (bytes32,address)"
+                      }
+                    },
+                    "id": 193,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "3528:41:0",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 194,
+                  "nodeType": "EmitStatement",
+                  "src": "3523:46:0"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 154,
+              "nodeType": "StructuredDocumentation",
+              "src": "2811:275:0",
+              "text": " @dev Registers a new product on the blockchain.\n This function can only be called by a verified manufacturer.\n @param _productId A unique identifier for the product.\n @param _productHash A cryptographic hash of the product's details."
+            },
+            "functionSelector": "22062d5a",
+            "id": 196,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [
+              {
+                "id": 161,
+                "kind": "modifierInvocation",
+                "modifierName": {
+                  "id": 160,
+                  "name": "onlyManufacturer",
+                  "nameLocations": [
+                    "3166:16:0"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 59,
+                  "src": "3166:16:0"
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "3166:16:0"
+              }
+            ],
+            "name": "registerProduct",
+            "nameLocation": "3101:15:0",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 159,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 156,
+                  "mutability": "mutable",
+                  "name": "_productId",
+                  "nameLocation": "3125:10:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 196,
+                  "src": "3117:18:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  },
+                  "typeName": {
+                    "id": 155,
+                    "name": "bytes32",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3117:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes32",
+                      "typeString": "bytes32"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 158,
+                  "mutability": "mutable",
+                  "name": "_productHash",
+                  "nameLocation": "3145:12:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 196,
+                  "src": "3137:20:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  },
+                  "typeName": {
+                    "id": 157,
+                    "name": "bytes32",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3137:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes32",
+                      "typeString": "bytes32"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "3116:42:0"
+            },
+            "returnParameters": {
+              "id": 162,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "3183:0:0"
+            },
+            "scope": 229,
+            "src": "3092:485:0",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 227,
+              "nodeType": "Block",
+              "src": "3898:172:0",
+              "statements": [
+                {
+                  "assignments": [
+                    212
+                  ],
+                  "declarations": [
+                    {
+                      "constant": false,
+                      "id": 212,
+                      "mutability": "mutable",
+                      "name": "product",
+                      "nameLocation": "3925:7:0",
+                      "nodeType": "VariableDeclaration",
+                      "scope": 227,
+                      "src": "3909:23:0",
+                      "stateVariable": false,
+                      "storageLocation": "storage",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                        "typeString": "struct ProductTracker.Product"
+                      },
+                      "typeName": {
+                        "id": 211,
+                        "nodeType": "UserDefinedTypeName",
+                        "pathNode": {
+                          "id": 210,
+                          "name": "Product",
+                          "nameLocations": [
+                            "3909:7:0"
+                          ],
+                          "nodeType": "IdentifierPath",
+                          "referencedDeclaration": 95,
+                          "src": "3909:7:0"
+                        },
+                        "referencedDeclaration": 95,
+                        "src": "3909:7:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                          "typeString": "struct ProductTracker.Product"
+                        }
+                      },
+                      "visibility": "internal"
+                    }
+                  ],
+                  "id": 216,
+                  "initialValue": {
+                    "baseExpression": {
+                      "id": 213,
+                      "name": "products",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 100,
+                      "src": "3935:8:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_mapping$_t_bytes32_$_t_struct$_Product_$95_storage_$",
+                        "typeString": "mapping(bytes32 => struct ProductTracker.Product storage ref)"
+                      }
+                    },
+                    "id": 215,
+                    "indexExpression": {
+                      "id": 214,
+                      "name": "_productId",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 199,
+                      "src": "3944:10:0",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bytes32",
+                        "typeString": "bytes32"
+                      }
+                    },
+                    "isConstant": false,
+                    "isLValue": true,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "nodeType": "IndexAccess",
+                    "src": "3935:20:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_struct$_Product_$95_storage",
+                      "typeString": "struct ProductTracker.Product storage ref"
+                    }
+                  },
+                  "nodeType": "VariableDeclarationStatement",
+                  "src": "3909:46:0"
+                },
+                {
+                  "expression": {
+                    "components": [
+                      {
+                        "expression": {
+                          "id": 217,
+                          "name": "product",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 212,
+                          "src": "3974:7:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                            "typeString": "struct ProductTracker.Product storage pointer"
+                          }
+                        },
+                        "id": 218,
+                        "isConstant": false,
+                        "isLValue": true,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "memberLocation": "3982:19:0",
+                        "memberName": "manufacturerAddress",
+                        "nodeType": "MemberAccess",
+                        "referencedDeclaration": 88,
+                        "src": "3974:27:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      {
+                        "expression": {
+                          "id": 219,
+                          "name": "product",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 212,
+                          "src": "4003:7:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                            "typeString": "struct ProductTracker.Product storage pointer"
+                          }
+                        },
+                        "id": 220,
+                        "isConstant": false,
+                        "isLValue": true,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "memberLocation": "4011:9:0",
+                        "memberName": "timestamp",
+                        "nodeType": "MemberAccess",
+                        "referencedDeclaration": 90,
+                        "src": "4003:17:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        }
+                      },
+                      {
+                        "expression": {
+                          "id": 221,
+                          "name": "product",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 212,
+                          "src": "4022:7:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                            "typeString": "struct ProductTracker.Product storage pointer"
+                          }
+                        },
+                        "id": 222,
+                        "isConstant": false,
+                        "isLValue": true,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "memberLocation": "4030:11:0",
+                        "memberName": "productHash",
+                        "nodeType": "MemberAccess",
+                        "referencedDeclaration": 92,
+                        "src": "4022:19:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes32",
+                          "typeString": "bytes32"
+                        }
+                      },
+                      {
+                        "expression": {
+                          "id": 223,
+                          "name": "product",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 212,
+                          "src": "4043:7:0",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_struct$_Product_$95_storage_ptr",
+                            "typeString": "struct ProductTracker.Product storage pointer"
+                          }
+                        },
+                        "id": 224,
+                        "isConstant": false,
+                        "isLValue": true,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "memberLocation": "4051:10:0",
+                        "memberName": "isVerified",
+                        "nodeType": "MemberAccess",
+                        "referencedDeclaration": 94,
+                        "src": "4043:18:0",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      }
+                    ],
+                    "id": 225,
+                    "isConstant": false,
+                    "isInlineArray": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "nodeType": "TupleExpression",
+                    "src": "3973:89:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$_t_address_$_t_uint256_$_t_bytes32_$_t_bool_$",
+                      "typeString": "tuple(address,uint256,bytes32,bool)"
+                    }
+                  },
+                  "functionReturnParameters": 209,
+                  "id": 226,
+                  "nodeType": "Return",
+                  "src": "3966:96:0"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 197,
+              "nodeType": "StructuredDocumentation",
+              "src": "3585:210:0",
+              "text": " @dev Allows a consumer to verify a product's authenticity.\n @param _productId The unique identifier of the product.\n @return The complete Product struct if the product exists."
+            },
+            "functionSelector": "eda45965",
+            "id": 228,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "verifyProduct",
+            "nameLocation": "3810:13:0",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 200,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 199,
+                  "mutability": "mutable",
+                  "name": "_productId",
+                  "nameLocation": "3832:10:0",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 228,
+                  "src": "3824:18:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  },
+                  "typeName": {
+                    "id": 198,
+                    "name": "bytes32",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3824:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes32",
+                      "typeString": "bytes32"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "3823:20:0"
+            },
+            "returnParameters": {
+              "id": 209,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 202,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 228,
+                  "src": "3865:7:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 201,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3865:7:0",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 204,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 228,
+                  "src": "3874:7:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 203,
+                    "name": "uint256",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3874:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 206,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 228,
+                  "src": "3883:7:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes32",
+                    "typeString": "bytes32"
+                  },
+                  "typeName": {
+                    "id": 205,
+                    "name": "bytes32",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3883:7:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes32",
+                      "typeString": "bytes32"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 208,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 228,
+                  "src": "3892:4:0",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
+                  },
+                  "typeName": {
+                    "id": 207,
+                    "name": "bool",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "3892:4:0",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "3864:33:0"
+            },
+            "scope": 229,
+            "src": "3801:269:0",
+            "stateMutability": "view",
+            "virtual": false,
+            "visibility": "public"
+          }
+        ],
+        "scope": 230,
+        "src": "273:3800:0",
+        "usedErrors": [],
+        "usedEvents": [
+          106,
+          112
+        ]
+      }
+    ],
+    "src": "33:4042:0"
+  },
+  "compiler": {
+    "name": "solc",
+    "version": "0.8.21+commit.d9974bed.Emscripten.clang"
+  },
+  "networks": {
+    "5777": {
+      "events": {},
+      "links": {},
+      "address": "0x4a3B448B771F0B5eD6194c1C0Ef67dA15860A327",
+      "transactionHash": "0xefdae8d9de32a509765c2b209484b52d6d75fb733141c5377aea76bba98c90e6"
+    }
+  },
+  "schemaVersion": "3.4.16",
+  "updatedAt": "2025-09-28T04:31:46.349Z",
+  "networkType": "ethereum",
+  "devdoc": {
+    "details": "A smart contract to track and verify product authenticity on the blockchain. This contract allows manufacturers to register products and consumers to verify them.",
+    "kind": "dev",
+    "methods": {
+      "initializeAdminRole()": {
+        "details": "Initializes the admin role for the contract owner. This function can only be called once by the contract owner."
+      },
+      "registerProduct(bytes32,bytes32)": {
+        "details": "Registers a new product on the blockchain. This function can only be called by a verified manufacturer.",
+        "params": {
+          "_productHash": "A cryptographic hash of the product's details.",
+          "_productId": "A unique identifier for the product."
+        }
+      },
+      "registerUser(address,uint8)": {
+        "details": "Registers a new user and assigns their role. This function can only be called by the contract owner.",
+        "params": {
+          "_role": "The role to assign (1=Admin, 2=Manufacturer, 3=Consumer).",
+          "_userAddress": "The address of the user to register."
+        }
+      },
+      "verifyProduct(bytes32)": {
+        "details": "Allows a consumer to verify a product's authenticity.",
+        "params": {
+          "_productId": "The unique identifier of the product."
+        },
+        "returns": {
+          "_0": "The complete Product struct if the product exists."
+        }
+      }
+    },
+    "title": "ProductTracker",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  }
+}
